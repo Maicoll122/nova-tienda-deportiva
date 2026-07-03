@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOVA Tienda Deportiva</title>
+  <style>
+    :root {
+      --orange: #ff5a00;
+      --orange-dark: #d94a00;
+      --blue: #062e78;
+      --blue-dark: #031a45;
+      --blue-soft: #0a44a0;
+      --ink: #07122e;
+      --muted: #70809d;
+      --line: #dfe6f4;
+      --paper: #fff;
+      --soft: #f4f7ff;
+      --success: #18b26b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255,90,0,.2), transparent 26%),
+        radial-gradient(circle at 88% 16%, rgba(6,46,120,.55), transparent 30%),
+        #050812;
+    }
+    button, input, select { font: inherit; }
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-weight: 700;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0,0,0,.12);
+    }
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-primary:hover { background: var(--orange-dark); }
+    .btn-yellow { background: var(--orange); color: #fff; }
+    .btn-soft { background: #edf3ff; color: var(--blue); }
+    .btn-outline { background: #fff; color: var(--blue); border: 1px solid #c9d7f5; }
+    .site { min-height: 100vh; border-left: 10px solid var(--orange); }
+    .promo-bar {
+      background: #050812;
+      color: #fff;
+      text-align: center;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: transparent;
+      padding: 10px 18px 0;
+    }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: grid;
+      grid-template-columns: auto minmax(220px, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      background: rgba(255,255,255,.98);
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 8px;
+      box-shadow: 0 12px 34px rgba(0,0,0,.32);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      width: 160px;
+    }
+    .brand-logo {
+      width: 150px;
+      height: 76px;
+      object-fit: contain;
+      display: block;
+    }
+    .search {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e5ebf7;
+      box-shadow: inset 0 0 0 1px rgba(6,46,120,.04);
+    }
+    .search input {
+      border: 0;
+      outline: 0;
+      min-width: 0;
+      padding: 13px 14px;
+    }
+    .search button {
+      border-radius: 0;
+      background: #fff;
+      border-left: 1px solid var(--line);
+      color: var(--orange);
+    }
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      background: #f4f7ff;
+      color: var(--blue);
+      font-size: 19px;
+    }
+    .contact-btn {
+      background: var(--orange);
+      color: #fff;
+      min-width: 112px;
+    }
+    .cart-badge {
+      position: relative;
+    }
+    .cart-badge::after {
+      content: "1";
+      position: absolute;
+      right: -4px;
+      top: -5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--orange);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .tabs-wrap {
+      background: transparent;
+      border-top: 0;
+    }
+    .tabs {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 18px 0;
+      display: flex;
+      gap: 8px;
+      overflow-x: visible;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .tab {
+      white-space: nowrap;
+      background: rgba(255,255,255,.1);
+      color: #dfe8ff;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    .tab.active {
+      background: #fff;
+      color: var(--blue);
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+    }
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(260px, .9fr);
+      gap: 24px;
+      align-items: center;
+      min-height: 390px;
+      padding: 30px;
+      border-radius: 8px;
+      background:
+        linear-gradient(118deg, rgba(5,8,18,.96) 0 46%, rgba(255,90,0,.92) 46% 58%, rgba(6,46,120,.96) 58% 100%),
+        #07122e;
+      box-shadow: 0 20px 48px rgba(0,0,0,.35);
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle, rgba(255,255,255,.3) 1px, transparent 2px) 0 0 / 18px 18px;
+      opacity: .18;
+      pointer-events: none;
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .sport-banner {
+      margin-bottom: 22px;
+      min-height: 230px;
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        linear-gradient(115deg, rgba(6,46,120,.98) 0 31%, rgba(255,90,0,.88) 31% 41%, transparent 41%),
+        linear-gradient(12deg, #081630, #112b63 45%, #ff5a00 45% 57%, #f6f8ff 57%);
+      box-shadow: 0 18px 42px rgba(0,0,0,.38);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 24px 30px;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+    .sport-banner > div:first-child {
+      width: fit-content;
+      max-width: 470px;
+      padding: 18px 20px;
+      border-radius: 8px;
+      background: rgba(5,8,18,.62);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(2px);
+    }
+    .sport-banner h2 {
+      color: #fff;
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1;
+      text-transform: uppercase;
+      max-width: 430px;
+      text-shadow: 0 3px 14px rgba(0,0,0,.45);
+    }
+    .sport-banner p {
+      margin: 0;
+      color: #d9e5ff;
+      max-width: 390px;
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(0,0,0,.35);
+    }
+    .banner-shoes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    .banner-shoes img {
+      width: 100%;
+      aspect-ratio: 1 / .72;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.3);
+      transform: rotate(-4deg);
+    }
+    .banner-shoes img:last-child {
+      transform: rotate(5deg) translateY(24px);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      background: rgba(255,90,0,.14);
+      color: #ffb088;
+      border: 1px solid rgba(255,90,0,.4);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      max-width: 560px;
+      font-size: clamp(34px, 6vw, 66px);
+      line-height: .95;
+      letter-spacing: 0;
+      color: #fff;
+    }
+    .hero p {
+      max-width: 560px;
+      margin: 0 0 18px;
+      color: #dbe6ff;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #444;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .trust-row span {
+      background: rgba(255,255,255,.09);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .hero-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 18px 38px rgba(0,0,0,.34);
+    }
+    .hero-card img {
+      width: 100%;
+      aspect-ratio: 1 / .78;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--soft);
+    }
+    .deal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .deal-row strong { font-size: 22px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin: 24px 0 12px;
+      color: #fff;
+    }
+    .section-head h2 { margin: 0; font-size: 24px; }
+    .section-head p { margin: 4px 0 0; color: #b7c6e8; }
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .quick-card {
+      background: rgba(255,255,255,.97);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.1);
+      border: 1px solid rgba(255,255,255,.35);
+    }
+    .quick-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #fff0e8;
+      color: var(--orange);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex: 0 0 auto;
+    }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(130px, 1fr));
+      gap: 12px;
+    }
+    .category-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px 12px 16px;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+      color: var(--blue);
+    }
+    .category-card .pic {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f7fbff, #fff);
+      border: 3px solid var(--blue);
+      outline: 3px solid rgba(255,90,0,.28);
+      font-size: 40px;
+      overflow: hidden;
+    }
+    .category-card .pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .category-card strong {
+      display: block;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+    .category-card::after {
+      content: "";
+      width: 28px;
+      height: 3px;
+      display: block;
+      margin: 9px auto 0;
+      background: var(--orange);
+      border-radius: 999px;
+    }
+    .market-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 16px;
+    }
+    .filters, .panel {
+      background: var(--paper);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.1);
+    }
+    .filters h3, .panel h3 { margin: 0 0 12px; }
+    .filter-group { border-top: 1px solid var(--line); padding: 12px 0; }
+    .filter-group:first-of-type { border-top: 0; }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #444;
+      margin: 8px 0;
+    }
+    .product-toolbar {
+      background: var(--paper);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.1);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .product-card {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 5px rgba(0,0,0,.12);
+    }
+    .product-card:hover {
+      border-color: #b8d4ff;
+      box-shadow: 0 10px 24px rgba(0,0,0,.16);
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: var(--orange);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .fav {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.92);
+      color: var(--blue);
+    }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1 / .72;
+      object-fit: cover;
+      display: block;
+      background: #f8f8f8;
+    }
+    .product-body { padding: 14px; }
+    .product-title {
+      min-height: 42px;
+      margin: 0 0 6px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .old-price {
+      color: #888;
+      text-decoration: line-through;
+      font-size: 13px;
+    }
+    .price {
+      margin: 3px 0;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--blue);
+    }
+    .installments, .shipping {
+      margin: 4px 0;
+      color: var(--success);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .rating {
+      color: #f5a623;
+      font-size: 14px;
+      margin: 8px 0;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .product-detail {
+      display: grid;
+      grid-template-columns: minmax(280px, 1.1fr) minmax(280px, .9fr);
+      gap: 18px;
+    }
+    .gallery, .buy-box {
+      background: var(--paper);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 1px 5px rgba(0,0,0,.12);
+    }
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 1 / .78;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .thumbs img {
+      aspect-ratio: 1 / .7;
+      cursor: pointer;
+    }
+    .options {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0 16px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fff;
+      font-weight: 700;
+    }
+    .chip.active {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: #eaf2ff;
+    }
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 16px;
+    }
+    .cart-item {
+      background: var(--paper);
+      border-radius: 8px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.1);
+    }
+    .cart-item img {
+      width: 110px;
+      aspect-ratio: 1 / .78;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty button {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      background: #eaf2ff;
+      color: var(--blue);
+    }
+    .summary {
+      background: var(--paper);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.1);
+      height: fit-content;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 10px 0;
+    }
+    .row.total {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      font-size: 20px;
+      font-weight: 900;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    label {
+      display: grid;
+      gap: 6px;
+      color: #444;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    input, select {
+      width: 100%;
+      border: 1px solid #d1d1d1;
+      border-radius: 6px;
+      padding: 11px;
+      background: #fff;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .payment-option {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .success {
+      max-width: 620px;
+      margin: 0 auto;
+      text-align: center;
+      background: var(--paper);
+      border-radius: 8px;
+      padding: 34px;
+      box-shadow: 0 1px 5px rgba(0,0,0,.12);
+    }
+    .check {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      background: #e6fff4;
+      color: var(--success);
+      font-size: 54px;
+      font-weight: 900;
+    }
+    .flow {
+      margin-top: 22px;
+      background: rgba(255,255,255,.97);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.1);
+    }
+    .flow-map {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 12px;
+    }
+    .flow-step {
+      background: #fff0e8;
+      color: var(--orange);
+      border-radius: 999px;
+      padding: 8px 10px;
+      font-weight: 800;
+    }
+    @media (max-width: 920px) {
+      .nav { grid-template-columns: 1fr auto; }
+      .brand { width: 130px; }
+      .brand-logo { width: 124px; height: 62px; }
+      .search { grid-column: 1 / -1; order: 3; }
+      .hero, .sport-banner, .market-layout, .product-detail, .cart-layout, .split { grid-template-columns: 1fr; }
+      .banner-shoes { max-width: 520px; }
+      .quick-actions { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+      .category-grid, .product-grid { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      main { padding: 10px; }
+      .hero { padding: 20px; }
+      .hero h1 { font-size: 36px; }
+      .sport-banner { padding: 18px; }
+      .nav-actions { flex-wrap: wrap; justify-content: end; }
+      .contact-btn { min-width: 96px; }
+      .quick-actions, .category-grid, .product-grid, .form-grid { grid-template-columns: 1fr; }
+      .cart-item { grid-template-columns: 90px 1fr; }
+      .cart-item img { width: 90px; }
+      .cart-item .qty { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <div class="promo-bar">NOVA | Tu pasión, tu rendimiento | Envío gratis desde $999</div>
+    <header class="topbar">
+      <nav class="nav">
+        <div class="brand"><img class="brand-logo" src="assets/nova-logo.png" alt="NOVA - Tu pasión, tu rendimiento"></div>
+        <div class="search">
+          <input aria-label="Buscar productos" placeholder="Buscar tenis, ropa deportiva y accesorios">
+          <button type="button">🔎</button>
+        </div>
+        <div class="nav-actions">
+          <button class="icon-btn" data-page="login" title="Inicio de sesión">👤</button>
+          <button class="icon-btn" data-page="inicio" title="Ayuda">?</button>
+          <button class="icon-btn cart-badge" data-page="carrito" title="Carrito">🛒</button>
+          <button class="contact-btn" data-page="login">Contacto ›</button>
+        </div>
+      </nav>
+      <div class="tabs-wrap">
+        <div class="tabs" aria-label="Secciones de la tienda">
+          <button class="tab active" data-page="inicio">Inicio</button>
+          <button class="tab" data-page="categorias">Categorías</button>
+          <button class="tab" data-page="login">Ayuda</button>
+          <button class="tab" data-page="productos">Ofertas</button>
+          <button class="tab" data-page="detalle">Detalle</button>
+          <button class="tab" data-page="carrito">Carrito</button>
+          <button class="tab" data-page="envio">Envío</button>
+          <button class="tab" data-page="pago">Pago</button>
+          <button class="tab" data-page="confirmacion">Confirmación</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="inicio">
+        <section class="sport-banner">
+          <div>
+            <h2>Equípate para ganar</h2>
+            <p>Calzado deportivo, ropa de entrenamiento y accesorios con el estilo azul y naranja de NOVA.</p>
+          </div>
+          <div class="banner-shoes">
+            <img src="assets/tenis-run-pro.png" alt="Tenis deportivos azules">
+            <img src="assets/tenis-max-air.png" alt="Tenis deportivos blancos">
+          </div>
+        </section>
+        <div class="hero">
+          <div>
+            <span class="tag">Hot Sale deportivo</span>
+            <h1>Tu pasión, tu rendimiento</h1>
+            <p>Compra en NOVA con una experiencia deportiva moderna, promociones destacadas y productos listos para entrenar.</p>
+            <div class="hero-actions">
+              <button class="btn-primary" data-page="productos">Ver ofertas</button>
+              <button class="btn-outline" data-page="categorias">Explorar categorías</button>
+            </div>
+            <div class="trust-row">
+              <span>🚚 Envío rápido</span>
+              <span>💳 Pago seguro</span>
+              <span>↩ Cambios fáciles</span>
+            </div>
+          </div>
+          <article class="hero-card">
+            <img src="assets/tenis-run-pro.png" alt="Tenis deportivos NOVA Run Pro">
+            <div class="deal-row">
+              <div>
+                <strong>$1,199</strong>
+                <div class="shipping">Envío gratis</div>
+              </div>
+              <button class="btn-yellow" data-page="detalle">Comprar ahora</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="quick-actions">
+          <article class="quick-card"><span class="quick-icon">⚡</span><div><strong>Ofertas flash</strong><br><small>Descuentos por tiempo limitado</small></div></article>
+          <article class="quick-card"><span class="quick-icon">🛡</span><div><strong>Compra segura</strong><br><small>Protegemos tu pedido</small></div></article>
+          <article class="quick-card"><span class="quick-icon">🏷</span><div><strong>Cupones</strong><br><small>Aplica descuentos extra</small></div></article>
+          <article class="quick-card"><span class="quick-icon">⭐</span><div><strong>Más vendidos</strong><br><small>Productos favoritos</small></div></article>
+        </div>
+
+        <div class="section-head">
+          <div><h2>¿Para quién estás comprando?</h2><p>Elige tu sección y encuentra productos recomendados</p></div>
+          <button class="btn-soft" data-page="categorias">Ver todas</button>
+        </div>
+        <div class="category-grid">
+          <article class="category-card"><div class="pic"><img src="assets/tenis-run-pro.png" alt="Hombres"></div><strong>Hombres</strong></article>
+          <article class="category-card"><div class="pic"><img src="assets/tenis-max-air.png" alt="Mujeres"></div><strong>Mujeres</strong></article>
+          <article class="category-card"><div class="pic">⚽</div><strong>Niño</strong></article>
+          <article class="category-card"><div class="pic">🏃</div><strong>Niña</strong></article>
+          <article class="category-card"><div class="pic"><img src="assets/tenis-urban.png" alt="Todos"></div><strong>Todos</strong></article>
+        </div>
+
+        <div class="section-head">
+          <div><h2>Productos destacados</h2><p>Fotos reales de producto, precio y compra rápida</p></div>
+          <button class="btn-soft" data-page="productos">Ver más</button>
+        </div>
+        <div class="product-grid">
+          <article class="product-card"><span class="badge">15% OFF</span><button class="fav">♡</button><img class="product-img" src="assets/tenis-run-pro.png" alt="Tenis Run Pro"><div class="product-body"><p class="product-title">Tenis Run Pro para correr</p><span class="old-price">$1,399</span><div class="price">$1,199</div><p class="installments">12 meses de $99</p><p class="shipping">Envío gratis</p><div class="rating">★★★★★ 4.8</div><div class="card-actions"><button class="btn-primary" data-page="detalle">Comprar</button><button class="btn-soft" data-page="carrito">+</button></div></div></article>
+          <article class="product-card"><span class="badge">Nuevo</span><button class="fav">♡</button><img class="product-img" src="assets/tenis-max-air.png" alt="Tenis Max Air"><div class="product-body"><p class="product-title">Tenis Max Air urbanos</p><span class="old-price">$1,599</span><div class="price">$1,399</div><p class="installments">6 meses de $233</p><p class="shipping">Llega mañana</p><div class="rating">★★★★☆ 4.6</div><div class="card-actions"><button class="btn-primary" data-page="detalle">Comprar</button><button class="btn-soft" data-page="carrito">+</button></div></div></article>
+          <article class="product-card"><span class="badge">Oferta</span><button class="fav">♡</button><img class="product-img" src="assets/tenis-urban.png" alt="Tenis Urban Sport"><div class="product-body"><p class="product-title">Tenis Urban Sport ligeros</p><span class="old-price">$1,099</span><div class="price">$899</div><p class="installments">3 meses de $299</p><p class="shipping">Envío gratis</p><div class="rating">★★★★★ 4.9</div><div class="card-actions"><button class="btn-primary" data-page="detalle">Comprar</button><button class="btn-soft" data-page="carrito">+</button></div></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="categorias">
+        <div class="section-head"><div><h2>¿Para quién estás comprando?</h2><p>Explora la tienda por perfiles deportivos</p></div></div>
+        <div class="category-grid">
+          <article class="category-card"><div class="pic"><img src="assets/tenis-run-pro.png" alt="Hombres"></div><strong>Hombres</strong><br><small>Tenis, playeras y entrenamiento</small></article>
+          <article class="category-card"><div class="pic"><img src="assets/tenis-max-air.png" alt="Mujeres"></div><strong>Mujeres</strong><br><small>Running, gym y estilo deportivo</small></article>
+          <article class="category-card"><div class="pic">⚽</div><strong>Niño</strong><br><small>Fútbol y actividad diaria</small></article>
+          <article class="category-card"><div class="pic">🏃</div><strong>Niña</strong><br><small>Comodidad para entrenar</small></article>
+          <article class="category-card"><div class="pic"><img src="assets/tenis-urban.png" alt="Todos"></div><strong>Todos</strong><br><small>Catálogo completo NOVA</small></article>
+        </div>
+        <div class="quick-actions">
+          <article class="quick-card"><span class="quick-icon">👕</span><div><strong>Playeras</strong><br><small>Dry fit y entrenamiento</small></div></article>
+          <article class="quick-card"><span class="quick-icon">👖</span><div><strong>Pants</strong><br><small>Comodidad diaria</small></div></article>
+          <article class="quick-card"><span class="quick-icon">🧥</span><div><strong>Sudaderas</strong><br><small>Estilo deportivo</small></div></article>
+          <article class="quick-card"><span class="quick-icon">👟</span><div><strong>Calzado</strong><br><small>Running y urbano</small></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="productos">
+        <div class="market-layout">
+          <aside class="filters">
+            <h3>Filtros</h3>
+            <div class="filter-group"><strong>Entrega</strong><label class="check-row"><input type="checkbox" checked> Envío gratis</label><label class="check-row"><input type="checkbox"> Llega mañana</label></div>
+            <div class="filter-group"><strong>Talla</strong><label class="check-row"><input type="checkbox"> 7</label><label class="check-row"><input type="checkbox" checked> 8</label><label class="check-row"><input type="checkbox"> 9</label></div>
+            <div class="filter-group"><strong>Precio</strong><label class="check-row"><input type="checkbox"> Menos de $1,000</label><label class="check-row"><input type="checkbox"> $1,000 a $1,500</label></div>
+          </aside>
+          <div>
+            <div class="product-toolbar">
+              <div><strong>Tenis deportivos</strong><br><small>6 resultados con promociones</small></div>
+              <select aria-label="Ordenar productos"><option>Más relevantes</option><option>Menor precio</option><option>Mayor precio</option></select>
+            </div>
+            <div class="product-grid">
+              <article class="product-card"><span class="badge">15% OFF</span><button class="fav">♡</button><img class="product-img" src="assets/tenis-run-pro.png" alt="Tenis Run Pro"><div class="product-body"><p class="product-title">Tenis Run Pro para correr</p><span class="old-price">$1,399</span><div class="price">$1,199</div><p class="installments">12 meses de $99</p><p class="shipping">Envío gratis</p><div class="rating">★★★★★ 4.8</div><div class="card-actions"><button class="btn-primary" data-page="detalle">Ver detalle</button><button class="btn-soft" data-page="carrito">+</button></div></div></article>
+              <article class="product-card"><span class="badge">Nuevo</span><button class="fav">♡</button><img class="product-img" src="assets/tenis-max-air.png" alt="Tenis Max Air"><div class="product-body"><p class="product-title">Tenis Max Air con amortiguación</p><span class="old-price">$1,599</span><div class="price">$1,399</div><p class="installments">6 meses de $233</p><p class="shipping">Llega mañana</p><div class="rating">★★★★☆ 4.6</div><div class="card-actions"><button class="btn-primary" data-page="detalle">Ver detalle</button><button class="btn-soft" data-page="carrito">+</button></div></div></article>
+              <article class="product-card"><span class="badge">Oferta</span><button class="fav">♡</button><img class="product-img" src="assets/tenis-urban.png" alt="Tenis Urban"><div class="product-body"><p class="product-title">Tenis Urban Sport ligeros</p><span class="old-price">$1,099</span><div class="price">$899</div><p class="installments">3 meses de $299</p><p class="shipping">Envío gratis</p><div class="rating">★★★★★ 4.9</div><div class="card-actions"><button class="btn-primary" data-page="detalle">Ver detalle</button><button class="btn-soft" data-page="carrito">+</button></div></div></article>
+              <article class="product-card"><span class="badge">20% OFF</span><button class="fav">♡</button><img class="product-img" src="assets/tenis-run-pro.png" alt="Tenis Training"><div class="product-body"><p class="product-title">Tenis Training para gimnasio</p><span class="old-price">$1,299</span><div class="price">$1,049</div><p class="installments">9 meses de $116</p><p class="shipping">Full envío</p><div class="rating">★★★★☆ 4.5</div><div class="card-actions"><button class="btn-primary" data-page="detalle">Ver detalle</button><button class="btn-soft" data-page="carrito">+</button></div></div></article>
+              <article class="product-card"><span class="badge">Más vendido</span><button class="fav">♡</button><img class="product-img" src="assets/tenis-max-air.png" alt="Tenis Speed Lite"><div class="product-body"><p class="product-title">Tenis Speed Lite edición deportiva</p><span class="old-price">$1,249</span><div class="price">$999</div><p class="installments">6 meses de $166</p><p class="shipping">Envío gratis</p><div class="rating">★★★★★ 4.7</div><div class="card-actions"><button class="btn-primary" data-page="detalle">Ver detalle</button><button class="btn-soft" data-page="carrito">+</button></div></div></article>
+              <article class="product-card"><span class="badge">Cupón</span><button class="fav">♡</button><img class="product-img" src="assets/tenis-urban.png" alt="Tenis Sport Plus"><div class="product-body"><p class="product-title">Tenis Sport Plus para uso diario</p><span class="old-price">$1,499</span><div class="price">$1,299</div><p class="installments">12 meses de $108</p><p class="shipping">Llega gratis</p><div class="rating">★★★★☆ 4.4</div><div class="card-actions"><button class="btn-primary" data-page="detalle">Ver detalle</button><button class="btn-soft" data-page="carrito">+</button></div></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="detalle">
+        <div class="product-detail">
+          <div class="gallery">
+            <img src="assets/tenis-run-pro.png" alt="Tenis Run Pro vista principal">
+            <div class="thumbs">
+              <img src="assets/tenis-run-pro.png" alt="Vista 1">
+              <img src="assets/tenis-max-air.png" alt="Vista 2">
+              <img src="assets/tenis-urban.png" alt="Vista 3">
+            </div>
+          </div>
+          <aside class="buy-box">
+            <span class="tag">Nuevo | 15% OFF</span>
+            <h2>Tenis Run Pro para correr</h2>
+            <div class="rating">★★★★★ 4.8 | 128 opiniones</div>
+            <span class="old-price">$1,399</span>
+            <div class="price">$1,199</div>
+            <p class="installments">12 meses sin intereses de $99</p>
+            <p class="shipping">Envío gratis a todo México</p>
+            <h3>Talla</h3>
+            <div class="options"><span class="chip">7</span><span class="chip active">8</span><span class="chip">9</span><span class="chip">10</span><span class="chip">11</span></div>
+            <h3>Color</h3>
+            <div class="options"><span class="chip active">Azul</span><span class="chip">Negro</span><span class="chip">Blanco</span></div>
+            <div class="options"><button class="btn-primary" data-page="carrito" style="flex:1">Agregar al carrito</button><button class="btn-yellow" data-page="carrito" style="flex:1">Comprar ahora</button></div>
+            <button class="btn-outline" style="width:100%">♡ Agregar a favoritos</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="carrito">
+        <div class="cart-layout">
+          <div>
+            <h2>Mi carrito</h2>
+            <article class="cart-item"><img src="assets/tenis-run-pro.png" alt="Tenis Run Pro"><div><strong>Tenis Run Pro</strong><br><small>Talla: 8 | Color: Azul</small><p class="shipping">Envío gratis</p></div><div class="qty"><button>-</button><strong>1</strong><button>+</button></div></article>
+            <article class="cart-item"><img src="assets/tenis-urban.png" alt="Tenis Urban"><div><strong>Tenis Urban Sport</strong><br><small>Talla: 9 | Color: Coral</small><p class="shipping">Llega mañana</p></div><div class="qty"><button>-</button><strong>1</strong><button>+</button></div></article>
+          </div>
+          <aside class="summary">
+            <h3>Resumen de compra</h3>
+            <div class="row"><span>Productos</span><strong>$2,098</strong></div>
+            <div class="row"><span>Descuento</span><strong>-$200</strong></div>
+            <div class="row"><span>Envío</span><strong>Gratis</strong></div>
+            <div class="row total"><span>Total</span><span>$1,898</span></div>
+            <button class="btn-primary" data-page="login" style="width:100%">Continuar compra</button>
+            <button class="btn-outline" data-page="productos" style="width:100%; margin-top:8px">Seguir comprando</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="login">
+        <div class="split">
+          <div class="panel"><h2>Iniciar sesión</h2><label>Correo electrónico<input value="ejemplo@correo.com"></label><br><label>Contraseña<input type="password" value="12345678"></label><br><button class="btn-primary" data-page="envio">Iniciar sesión</button></div>
+          <div class="panel"><h2>Crear cuenta</h2><label>Nombre completo<input placeholder="Tu nombre"></label><br><label>Correo electrónico<input placeholder="correo@ejemplo.com"></label><br><label>Contraseña<input type="password"></label><br><button class="btn-yellow" data-page="envio">Registrarme</button></div>
+        </div>
+      </section>
+
+      <section class="page" id="envio">
+        <div class="panel">
+          <h2>Dirección de envío</h2>
+          <div class="form-grid" style="margin-top:16px">
+            <label>Nombre completo<input value="Juan Pérez"></label>
+            <label>Calle y número<input value="Av. Siempre Viva 123"></label>
+            <label>Código postal<input value="45050"></label>
+            <label>Colonia<input value="Centro"></label>
+            <label>Estado<select><option>Jalisco</option></select></label>
+            <label>Municipio<select><option>Zapopan</option></select></label>
+            <label>Teléfono<input value="33 1234 5678"></label>
+          </div>
+          <br><button class="btn-primary" data-page="pago" style="width:100%">Continuar a pago</button>
+        </div>
+      </section>
+
+      <section class="page" id="pago">
+        <div class="panel">
+          <h2>Método de pago</h2>
+          <div class="payment-option"><strong>💳 Tarjeta de crédito / débito</strong><div class="form-grid" style="margin-top:12px"><label>Número de tarjeta<input value="1234 5678 9012 3456"></label><label>Nombre en la tarjeta<input value="Juan Pérez"></label><label>Fecha de expiración<input value="MM / AA"></label><label>CVV<input value="123"></label></div></div>
+          <div class="payment-option">🟦 PayPal</div>
+          <div class="payment-option">🏦 Transferencia bancaria</div>
+          <button class="btn-primary" data-page="confirmacion" style="width:100%">Continuar</button>
+        </div>
+      </section>
+
+      <section class="page" id="confirmacion">
+        <div class="cart-layout">
+          <div class="panel">
+            <h2>Confirma tu compra</h2>
+            <div class="row"><span>Tenis Run Pro</span><strong>$1,199</strong></div>
+            <div class="row"><span>Tenis Urban Sport</span><strong>$899</strong></div>
+            <div class="row"><span>Descuento</span><strong>-$200</strong></div>
+            <div class="row total"><span>Total</span><span>$1,898</span></div>
+          </div>
+          <aside class="summary">
+            <h3>Entrega</h3><p>Juan Pérez<br>Av. Siempre Viva 123, Centro<br>Zapopan, Jalisco</p>
+            <h3>Pago</h3><p>Tarjeta terminada en 3456</p>
+            <button class="btn-primary" data-page="exito" style="width:100%">Confirmar compra</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="exito">
+        <div class="success">
+          <div class="check">✓</div>
+          <h2>¡Gracias por tu compra!</h2>
+          <p>Tu pedido ha sido confirmado. Te enviaremos el seguimiento por correo.</p>
+          <div class="summary" style="margin:18px auto; text-align:left">
+            <div class="row"><span>Número de pedido</span><strong>#NOVA-2026-0514</strong></div>
+            <div class="row"><span>Entrega estimada</span><strong>20 - 24 de mayo</strong></div>
+          </div>
+          <button class="btn-yellow" data-page="inicio">Seguir comprando</button>
+        </div>
+      </section>
+
+      <section class="flow">
+        <h3>Mapa del sitio</h3>
+        <div class="flow-map">
+          <span class="flow-step">Inicio</span><span>→</span><span class="flow-step">Categorías</span><span>→</span><span class="flow-step">Productos</span><span>→</span><span class="flow-step">Detalle</span><span>→</span><span class="flow-step">Carrito</span><span>→</span><span class="flow-step">Envío</span><span>→</span><span class="flow-step">Pago</span><span>→</span><span class="flow-step">Compra exitosa</span>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const pages = document.querySelectorAll('.page');
+    const tabs = document.querySelectorAll('.tab');
+    function showPage(id) {
+      pages.forEach(page => page.classList.toggle('active', page.id === id));
+      tabs.forEach(tab => tab.classList.toggle('active', tab.dataset.page === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.addEventListener('click', event => {
+      const trigger = event.target.closest('[data-page]');
+      if (trigger) showPage(trigger.dataset.page);
+    });
+  </script>
+</body>
+</html>
